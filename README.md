@@ -8,8 +8,10 @@ for your approval at each important step.
 
 It is a **Claude Code plugin** (CLI or the VS Code extension), and GitHub
 Copilot Chat in VS Code can use the same plugin. It brings its own Python
-and engine, so the PC needs only Altium Designer. Nothing has to be
-registered inside Altium.
+and engine; its Python libraries (numpy, scipy, matplotlib, ...) are
+installed once by pip from the pinned `runtime\requirements.txt`, so the
+PC needs only Altium Designer and access to PyPI (or your company's pip
+mirror). Nothing has to be registered inside Altium.
 
 ## Install (once per PC)
 
@@ -22,12 +24,16 @@ this repository, then in PowerShell:
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\Install-Boardwright.ps1"
 ```
-It checks Altium, Git and Claude Code, installs the plugin, makes GitHub
+It checks Altium, Git and Claude Code, installs the plugin and its Python
+libraries (about 100 MB download, 1-3 minutes; pip uses your `pip.ini`,
+proxy and mirror settings), makes GitHub
 Copilot Chat in VS Code load it too, removes an older eda-agent set-up
 (listed in `%USERPROFILE%\Boardwright\old-setup-removed.json`), prepares
 the Altium scripts and puts a **Start Boardwright in Altium** shortcut on
 the desktop. Git may open a browser once to sign you in to GitHub.
-Options: `-NoCopilot`, `-KeepOld`, `-NoShortcut`, `-Yes`, `-Uninstall`.
+Options: `-NoCopilot`, `-KeepOld`, `-NoShortcut`, `-Yes`, `-Uninstall`,
+`-Wheelhouse <folder>` (install the libraries from a folder of wheels, no
+internet).
 Restart VS Code afterwards.
 
 **By hand, in Claude Code:**
@@ -36,8 +42,11 @@ Restart VS Code afterwards.
 /plugin install boardwright@boardwright
 ```
 Use the full https address: the short `Aka8sh3/boardwright-plugin` form
-clones over SSH, which needs a GitHub SSH key. Restart Claude Code; the
-first start prepares `%USERPROFILE%\Boardwright\` and the Altium scripts.
+clones over SSH, which needs a GitHub SSH key. Restart Claude Code. The
+first start installs the Python libraries in the background (1-3 minutes)
+and reports that the server is not ready yet; when it has finished, run
+`/mcp` and reconnect *boardwright* (or restart Claude Code). It then
+prepares `%USERPROFILE%\Boardwright\` and the Altium scripts.
 
 ## Starting the bridge in Altium
 
@@ -104,6 +113,7 @@ and names each fix.
 | `version_match: false` with `stale_units` | Close the *Altium_API* script project in Altium and start the bridge again |
 | Doctor warns that `altium` is also registered, or about old skill links | An older eda-agent set-up is still configured (only one server may drive Altium): run the installer again, or `"<python>" -I -m boardwright setup --clean-old` |
 | Copilot does not show `/boardwright` | Check that **Chat › Plugins: Enabled** is on in VS Code settings and that **Chat: Plugin Locations** lists the Boardwright folder; run the installer again |
+| The server fails to start, or the doctor says "Python libraries missing" | They are not installed yet (or the install failed). In PowerShell: `& "<python>" -I -m boardwright packages install` (`<python>` = `runtime\python.exe` in the plugin folder); the log of a background install is next to `%LOCALAPPDATA%\Boardwright\packages\cp312-*` |
 | Updating says a folder is in use | Run the installer again (it frees the folder); if it still fails, close VS Code and run it again |
 
 ## Before using it on company designs
@@ -119,5 +129,5 @@ Altium itself and your files stay on your PC.
 Boardwright is licensed under Apache-2.0 (`LICENSE`, `NOTICE`). Its
 engine, which connects to Altium, is a modified version of
 [eda-agent](https://github.com/salitronic/eda-agent) by George Saliba
-(Apache-2.0, `LICENSES/eda-agent/`). The bundled Python and libraries keep
-their own licences in `runtime\`.
+(Apache-2.0, `LICENSES/eda-agent/`). The bundled Python keeps its licence
+in `runtime\`; the libraries pip installs carry theirs in their own folders.

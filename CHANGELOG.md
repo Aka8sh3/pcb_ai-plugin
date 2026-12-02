@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.0rc9 (2026-12-02), libraries from requirements.txt
+
+The plugin no longer carries its Python libraries. It held a 309 MB
+runtime, and every release added the changed libraries to the
+distribution repository's history again.
+
+- **The plugin ships Boardwright, its engine, the embeddable Python and
+  `runtime\requirements.txt`**: every library pinned to its live-tested
+  version and the SHA-256 of its Windows wheel. pip (bundled as a wheel)
+  installs them once per PC into
+  `%LOCALAPPDATA%\Boardwright\packages\cp312-<id>`, outside the plugin
+  folder, so a plugin update with unchanged requirements installs nothing.
+  pip refuses any file whose hash differs and builds nothing from source.
+- **`boardwright packages install [--find-links DIR]` / `status`.**
+  `Install-Boardwright.ps1` runs it (new `-Wheelhouse` option for a PC
+  without PyPI). pip reads `pip.ini`, `PIP_INDEX_URL` and the proxy
+  variables, so a company mirror works. A server started without its
+  libraries (plain `/plugin install`) starts the install in the background
+  and exits with a message; reconnect with `/mcp` when it has finished.
+- `boardwright doctor` and `boardwright_info` report the libraries' folder.
+- `tools\constraints.txt` now also pins the render extra (matplotlib,
+  Pillow and their dependencies) at the versions of the rc5 live runs;
+  before, they resolved to whatever was newest at build time.
+
 ## 1.1.0rc8 (2026-11-09), from the buck-board live run
 
 The second full `/boardwright demo` run (TPS54202 buck + AP2112K LDO, 17

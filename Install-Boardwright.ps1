@@ -7,7 +7,9 @@
     1. checks for Altium Designer, Git and Claude Code (offers to install
        Git and the Claude Code CLI when they are missing)
     2. installs the Boardwright plugin into Claude Code (CLI and the VS Code
-       extension share it)
+       extension share it), then its Python libraries with pip from the
+       plugin's pinned runtime\requirements.txt (into
+       %LOCALAPPDATA%\Boardwright\packages; pip.ini / proxy settings apply)
     3. registers the same plugin folder for GitHub Copilot Chat in VS Code
     4. removes an older eda-agent / Altium skill set-up that would fight
        Boardwright for Altium (everything removed is listed in
@@ -31,6 +33,7 @@ param(
     [switch]$NoShortcut,  # no desktop shortcut
     [switch]$Yes,         # answer yes to every question
     [switch]$Uninstall,   # remove Boardwright (your data folder stays)
+    [string]$Wheelhouse,  # install the libraries from this folder of wheels (no PyPI)
     [string]$Source = 'https://github.com/Aka8sh3/boardwright-plugin.git'  # marketplace to install from
 )
 
@@ -138,6 +141,9 @@ if ($Uninstall) {
     }
     $lnk = Join-Path $Desktop $ShortcutName
     if (Test-Path $lnk) { Remove-Item $lnk -Force; Ok 'desktop shortcut removed' }
+    # The installed libraries are a cache that the next install re-creates.
+    $libs = Join-Path $env:LOCALAPPDATA 'Boardwright\packages'
+    if (Test-Path $libs) { Remove-Item $libs -Recurse -Force; Ok "Python libraries removed ($libs)" }
     Write-Host ""
     Write-Host "Done. Your data stays in $DataHome (delete it by hand if you want)."
     Write-Host "Restart VS Code / Claude Code."
@@ -232,6 +238,18 @@ $version = if ($at -ge 0) { ($listed[$at..($at + 3)] | Select-String 'Version:\s
 Ok "plugin installed and enabled (version $version)"
 $Python = Find-Runtime
 if (-not $Python) { Stop-Install "the installed plugin has no runtime (looked in $PluginDir and the plugin cache)" }
+
+Step "Installing Boardwright's Python libraries"
+Write-Host '  (pip, from the plugin''s pinned requirements.txt; the first time downloads about 100 MB)'
+$pkgArgs = @('-I', '-m', 'boardwright', 'packages', 'install')
+if ($Wheelhouse) { $pkgArgs += @('--find-links', (Resolve-Path $Wheelhouse).Path) }
+& $Python @pkgArgs
+if ($LASTEXITCODE -ne 0) {
+    Stop-Install ("pip could not install the libraries (see above). If this network needs a " +
+                  "proxy or a company package mirror, set it in %APPDATA%\pip\pip.ini and run " +
+                  "this again, or pass -Wheelhouse <folder of wheels>.")
+}
+Ok 'Python libraries installed'
 
 # ---------------------------------------------------------------- 3-5. setup
 Step 'Preparing this PC'
