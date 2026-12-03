@@ -99,6 +99,10 @@ stock and price, set user environment variables and restart Claude Code:
   scripts are deployed on the next start: in Altium, close the
   *Altium_API* script project (Projects panel → right-click → Close
   Project) and start the bridge again so Altium recompiles it.
+- **New repository address:** when pcb_ai moves to another GitHub
+  repository, run the new installer (or this one with `-Source <address>`).
+  It notices that this PC installed from the old address and moves it to
+  the new one; your data folder and the libraries stay.
 - **Uninstall:** run the installer with `-Uninstall`, or
   `/plugin uninstall pcb_ai@pcb_ai`. Your data folder stays.
 - **Coming from Boardwright** (pcb_ai's name up to 1.1.0rc9): run the

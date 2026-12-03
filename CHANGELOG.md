@@ -14,6 +14,11 @@
   -Uninstall` removes the folder.
 - The archive is a plain `.zip` so the bundled Python unpacks it with no
   extra tool (a `.7z` needs 7-Zip, or Windows 11's `tar`).
+- **Moving to another repository.** `Install-pcb_ai.ps1` compares the
+  address this PC installed from (`known_marketplaces.json`) with its
+  `-Source`; when they differ it uninstalls the plugin, removes the
+  marketplace and adds it again from the new address. Data and libraries
+  stay. Tested both ways with the old `boardwright-plugin` address.
 - Vishal Vijayan Nair is named as the author (`LICENSE`, `NOTICE`, the
   plugin manifests).
 

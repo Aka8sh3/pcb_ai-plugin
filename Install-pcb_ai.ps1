@@ -222,6 +222,51 @@ if ($OldEntries -or (Test-Path $OldMarket)) {
     Ok "your Boardwright data stays in $(Join-Path $env:USERPROFILE 'Boardwright'); pcb_ai copies it over"
 }
 
+# ---------------------------------------------------------------- moved repo
+# A PC that installed pcb_ai from another address (the repository moved)
+# would keep updating from the old one, so it is moved to $Source: the
+# plugin and its marketplace are removed and added again below. The data
+# folder and the installed libraries stay.
+function Get-SourceKey($s) {
+    if (-not $s) { return '' }
+    $s = "$s".Trim().TrimEnd('/', '\')
+    if ($s -match '\.git$') { $s = $s.Substring(0, $s.Length - 4) }
+    return $s.ToLowerInvariant()
+}
+$Known = Join-Path $ClaudeDir 'plugins\known_marketplaces.json'
+$Was = $null
+if (Test-Path $Known) {
+    try {
+        $src = (Get-Content $Known -Raw | ConvertFrom-Json).pcb_ai.source
+        if ($src.url) { $Was = $src.url }
+        elseif ($src.repo) { $Was = "https://github.com/$($src.repo)" }
+        elseif ($src.path) { $Was = $src.path }
+    } catch { $Was = $null }
+}
+if ($Was -and ((Get-SourceKey $Was) -ne (Get-SourceKey $Source))) {
+    Step 'Moving pcb_ai to its new address'
+    Write-Host "  from $Was"
+    Write-Host "  to   $Source"
+    $old = Find-Runtime
+    if ($old) {
+        # Unregisters Copilot's folder (set up again below); data stays.
+        & $old -I -m pcb_ai remove | Out-Null
+    }
+    $r = Invoke-Claude @('plugin', 'uninstall', $PluginId)
+    if ($r.Code -eq 0) { Ok 'plugin from the old address uninstalled' } else { Warn $r.Text }
+    $r = $null
+    foreach ($try in 1..3) {
+        $r = Invoke-Claude @('plugin', 'marketplace', 'remove', 'pcb_ai')
+        if ($r.Code -eq 0 -or $r.Text -notmatch 'in use|EPERM|EBUSY') { break }
+        Start-Sleep -Seconds 5
+    }
+    if ($r.Code -ne 0 -and (Test-Path $PluginDir)) {
+        Stop-Install ("removing the old pcb_ai marketplace failed. If it says the folder is in use, " +
+                      "close VS Code and run this again.`n$($r.Text)")
+    }
+    Ok 'old address removed'
+}
+
 # ---------------------------------------------------------------- 2. plugin
 Step 'Installing the pcb_ai plugin for Claude Code'
 Write-Host '  (Git may open a browser window once to sign in to GitHub.)'
