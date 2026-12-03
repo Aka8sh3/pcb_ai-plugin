@@ -1,13 +1,13 @@
-Boardwright
-Copyright 2026 The Boardwright authors
+pcb_ai
+Copyright 2026 The pcb_ai authors
 
-Boardwright is licensed under the Apache License, Version 2.0 (LICENSE).
+pcb_ai is licensed under the Apache License, Version 2.0 (LICENSE).
 
 ------------------------------------------------------------------------
 Third-party software
 ------------------------------------------------------------------------
 
-The Boardwright engine (engine/, and eda_agent inside runtime/) is a
+The pcb_ai engine (engine/, and eda_agent inside runtime/) is a
 modified version of eda-agent, used under the Apache License 2.0:
 
   eda-agent
@@ -17,7 +17,7 @@ modified version of eda-agent, used under the Apache License 2.0:
   (https://github.com/salitronic/eda-agent).
 
   Full licence and notice: LICENSES/eda-agent/
-  Modifications: the Boardwright patch series on the "boardwright" branch
+  Modifications: the pcb_ai patch series on the "pcb_ai" branch
   of the engine repository, listed in docs/ENGINE.md.
 
 The bundled runtime contains CPython (Python Software Foundation License,

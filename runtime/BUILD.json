@@ -1,10 +1,10 @@
 ﻿{
-    "boardwright":  "1.1.0rc9",
-    "boardwright_commit":  "9d48e63",
-    "engine":  "eda-agent 0.8.1 (Boardwright patch series)",
-    "engine_commit":  "ef645bb",
+    "pcb_ai":  "1.1.0rc10",
+    "pcb_ai_commit":  "756d558",
+    "engine":  "eda-agent 0.8.1 (pcb_ai patch series)",
+    "engine_commit":  "f7bcacc",
     "python":  "3.12.10",
-    "requirements_id":  "41cd8e743615",
+    "requirements_id":  "1ffd771f4923",
     "libraries":  46,
-    "built":  "2026-12-02 15:13"
+    "built":  "2026-12-03 10:56"
 }

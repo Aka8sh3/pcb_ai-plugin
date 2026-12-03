@@ -1,35 +1,56 @@
 # Changelog
 
+## 1.1.0rc10 (2026-12-03), renamed to pcb_ai
+
+Boardwright is now called pcb_ai: the Python package and command
+(`python -m pcb_ai`), the plugin and its marketplace (`pcb_ai@pcb_ai`),
+the skill (`/pcb_ai`), the MCP server and its tools (`pcb_ai_info`,
+`pcb_ai_doctor`, `pcb_ai_start_bridge`, `pcb_ai_draft_schematic`), the
+installer (`Install-pcb_ai.ps1`), the folders (`%USERPROFILE%\pcb_ai`,
+`%LOCALAPPDATA%\pcb_ai\packages`), the variables (`PCB_AI_HOME`,
+`PCB_AI_PACKAGES`) and the repositories (`Aka8sh3/pcb_ai`,
+`pcb_ai-engine`, `pcb_ai-plugin`). The older entries below use the new
+name for the same product. Nothing else changed.
+
+- **Coming from Boardwright.** `Install-pcb_ai.ps1` uninstalls the
+  `boardwright` plugin and its marketplace, its desktop shortcut and its
+  library cache before it installs pcb_ai. The data folder
+  `%USERPROFILE%\Boardwright` stays; pcb_ai copies its verified parts, fab
+  profiles and run reports once into its own, empty folders.
+- `pcb_ai setup --clean-old` and `doctor` treat the `boardwright` plugin
+  and a separately registered `boardwright` server as an older set-up;
+  Copilot's settings drop a Boardwright plugin folder.
+
 ## 1.1.0rc9 (2026-12-02), libraries from requirements.txt
 
 The plugin no longer carries its Python libraries. It held a 309 MB
 runtime, and every release added the changed libraries to the
 distribution repository's history again.
 
-- **The plugin ships Boardwright, its engine, the embeddable Python and
+- **The plugin ships pcb_ai, its engine, the embeddable Python and
   `runtime\requirements.txt`**: every library pinned to its live-tested
   version and the SHA-256 of its Windows wheel. pip (bundled as a wheel)
   installs them once per PC into
-  `%LOCALAPPDATA%\Boardwright\packages\cp312-<id>`, outside the plugin
+  `%LOCALAPPDATA%\pcb_ai\packages\cp312-<id>`, outside the plugin
   folder, so a plugin update with unchanged requirements installs nothing.
   pip refuses any file whose hash differs and builds nothing from source.
-- **`boardwright packages install [--find-links DIR]` / `status`.**
-  `Install-Boardwright.ps1` runs it (new `-Wheelhouse` option for a PC
+- **`pcb_ai packages install [--find-links DIR]` / `status`.**
+  `Install-pcb_ai.ps1` runs it (new `-Wheelhouse` option for a PC
   without PyPI). pip reads `pip.ini`, `PIP_INDEX_URL` and the proxy
   variables, so a company mirror works. A server started without its
   libraries (plain `/plugin install`) starts the install in the background
   and exits with a message; reconnect with `/mcp` when it has finished.
-- `boardwright doctor` and `boardwright_info` report the libraries' folder.
+- `pcb_ai doctor` and `pcb_ai_info` report the libraries' folder.
 - `tools\constraints.txt` now also pins the render extra (matplotlib,
   Pillow and their dependencies) at the versions of the rc5 live runs;
   before, they resolved to whatever was newest at build time.
 
 ## 1.1.0rc8 (2026-11-09), from the buck-board live run
 
-The second full `/boardwright demo` run (TPS54202 buck + AP2112K LDO, 17
+The second full `/pcb_ai demo` run (TPS54202 buck + AP2112K LDO, 17
 parts, 4 of them built from datasheets) reached Gerbers with Altium's DRC
 at 0, and showed where the tools had reported success for work that did
-not happen. Engine 0.8.1 (`boardwright-engine`):
+not happen. Engine 0.8.1 (`pcb_ai-engine`):
 
 - **`design_validate` tells the truth about ERC.** It read the Messages
   panel, which carries no severity, filed "Nets containing floating input
@@ -82,7 +103,7 @@ or Grep, search only the project folder (`SKILL.md`, `tool-access.md`).
 
 ## 1.1.0rc7 (2026-11-09), from the first idea-to-Gerbers live run
 
-The first full `/boardwright demo` run (NMOS board: schematic with the
+The first full `/pcb_ai demo` run (NMOS board: schematic with the
 drafter, ERC, 40 x 35 mm 2-layer board, Gerbers) took 11.1 min, $6.56 and
 132 tool calls, against 15.4 min, $11.30 and 194 calls for rc5's
 schematic alone. What it showed:
@@ -92,7 +113,7 @@ schematic alone. What it showed:
   engine 0.8. Run by hand, it found two silk-to-silk violations the
   measured audits do not check. Demo mode now runs `pcb_run_drc()` like
   every other mode (`references/layout.md`, `outputs.md`).
-- **Mirrored parts in templates** (`boardwright-engine` 97a1439): a template part
+- **Mirrored parts in templates** (`pcb_ai-engine` 97a1439): a template part
   takes `"mirrored": true`, reflected left to right after the rotation as
   Altium mirrors. `sch_preview_template` predicts the mirrored pins;
   `sch_draw_template` mirrors the part after placing it and checks every
@@ -114,7 +135,7 @@ schematic alone. What it showed:
 
 ## 1.1.0rc6 (2026-11-08), the schematic drafter
 
-- **`boardwright_draft_schematic`**: a DesignPlan in, a sheet drawn by the
+- **`pcb_ai_draft_schematic`**: a DesignPlan in, a sheet drawn by the
   conventions out, as a template for `sch_preview_template` /
   `sch_draw_template` plus a picture. It reads the circuit the way an
   engineer does (rails, ground, signals; series parts in the path, shunts
@@ -124,25 +145,25 @@ schematic alone. What it showed:
   touching another net's pin or wire end, crossings only at right angles,
   no four-way joins, power and ground symbols, net labels where a wire
   would run long) and scores it with the engine's own template checker.
-  `src/boardwright/layout/`.
+  `src/pcb_ai/layout/`.
 - Measured on the first live run's NMOS switch, same plan and library:
   the agent's hand-written template had 10.5 in of wire over 8.9 sq in;
   the draft has 2.5 in over 3.0 sq in, no crossings and no warnings, and
   the engine's `sch_preview_template` passes it against the plan pin by
   pin with the pins read live from Altium.
 - In the short tool list Copilot sees.
-- **Engine** (`boardwright-engine` b83b346): the template checker no
+- **Engine** (`pcb_ai-engine` b83b346): the template checker no
   longer reports every power port's name as overlapping its own symbol.
 - **Skill:** the schematic phase drafts first and reviews, instead of
   writing a template from nothing; connectors get a `role`.
 
 ## 1.1.0rc5 (2026-11-08), fixes from the first live design run
 
-The first full `/boardwright` run on AD23 (NMOS low-side switch, demo
+The first full `/pcb_ai` run on AD23 (NMOS low-side switch, demo
 mode) reached ERC 0 and a netlist matching the plan pin for pin, and took
 15.4 min, $11.30 and 194 tool calls. What it ran into:
 
-- **Engine** (`boardwright-engine` 85d2e78):
+- **Engine** (`pcb_ai-engine` 85d2e78):
   - `force_recompile` saved every open document (8 other projects were
     open) and raised a Yes/No Warning that blocked the bridge; it now
     saves only the target project.
@@ -195,52 +216,52 @@ bridge up, doctor live checks passing):
   entry (that preferences page is not in current Altium versions). The
   doctor reports the engine's "script registration" check as not needed;
   README and skill no longer send anyone to Global Projects.
-- **`Install-Boardwright.ps1`:** one PowerShell run checks Altium, Git and
+- **`Install-pcb_ai.ps1`:** one PowerShell run checks Altium, Git and
   Claude Code (offers to install the last two), installs the plugin,
   registers it for GitHub Copilot, removes an older eda-agent set-up
   (saved to `old-setup-removed.json`), prepares the PC, adds a desktop
-  shortcut "Start Boardwright in Altium", optionally starts the bridge
+  shortcut "Start pcb_ai in Altium", optionally starts the bridge
   and runs the doctor. `-Uninstall` undoes it (data stays).
 - **GitHub Copilot in VS Code** loads the same plugin folder
-  (`boardwright setup --copilot` sets `chat.pluginLocations`; it replaces
+  (`pcb_ai setup --copilot` sets `chat.pluginLocations`; it replaces
   rc2's separate mcp.json server). The server shows Copilot and other
-  clients a short tool list (`boardwright_*`, `tool_guide`, `tool_catalog`,
+  clients a short tool list (`pcb_ai_*`, `tool_guide`, `tool_catalog`,
   `tool_invoke`) and Claude Code the full one.
-- **Bridge launcher** `%USERPROFILE%\Boardwright\Start Boardwright in
+- **Bridge launcher** `%USERPROFILE%\pcb_ai\Start pcb_ai in
   Altium.cmd`, rewritten by the server whenever the runtime moves.
-- `boardwright setup --clean-old` removes an old `altium` server (Claude
+- `pcb_ai setup --clean-old` removes an old `altium` server (Claude
   Code and VS Code), the old `altium-schematic` / `altium-pcb-layout`
   skill links and the old plugin.
 - **Engine (app_ping):** with two `Altium_API.PrjScr` copies open, the
   check compared the running bridge with the first one listed and called
   a current bridge stale. It now compares with the copy whose stamps the
   running units carry (`bridge_runs_from`) and names the copy to close.
-- `boardwright remove --data` refuses a folder that holds a source
+- `pcb_ai remove --data` refuses a folder that holds a source
   checkout.
 
 ## 1.1.0rc2 (2026-11-07), Claude Code plugin, not yet live-tested
 
-- **One plugin, one skill.** Boardwright installs from a Claude Code
-  marketplace (`/plugin install boardwright@boardwright`) and brings its
+- **One plugin, one skill.** pcb_ai installs from a Claude Code
+  marketplace (`/plugin install pcb_ai@pcb_ai`) and brings its
   runtime with it. `Install.cmd` and the release zip are gone.
-- **One `/boardwright` skill** replaces `/boardwright-schematic` and
-  `/boardwright-layout`. It works out the job, then loads the schematic or
+- **One `/pcb_ai` skill** replaces `/pcb_ai-schematic` and
+  `/pcb_ai-layout`. It works out the job, then loads the schematic or
   layout procedure (`references/schematic.md`, `references/layout.md`).
 - **No setup step:** the server prepares the PC each time it starts
   (folders, one-time copy of old data, Altium scripts when this build has
   not deployed them yet).
-- **New tools** `boardwright_start_bridge` (starts StartMCPServer in the
-  running Altium) and `boardwright_doctor` (checks the set-up), so the
+- **New tools** `pcb_ai_start_bridge` (starts StartMCPServer in the
+  running Altium) and `pcb_ai_doctor` (checks the set-up), so the
   skill needs no terminal commands.
-- `boardwright setup` only prepares the PC by hand (`--copilot` registers
-  GitHub Copilot); `boardwright remove` and the doctor clean up and flag
-  Boardwright 1.0 registrations, an old `altium` server and the old
+- `pcb_ai setup` only prepares the PC by hand (`--copilot` registers
+  GitHub Copilot); `pcb_ai remove` and the doctor clean up and flag
+  pcb_ai 1.0 registrations, an old `altium` server and the old
   `altium-schematic` plugin.
 
 ## 1.1.0rc1 (2026-11-07), engine 0.8.0, not yet live-tested
 
 - **Engine moved to eda-agent 0.8.0** (about 570 tools, up from 490):
-  branch `boardwright-0.8` with 8 Boardwright commits (see
+  branch `pcb_ai-0.8` with 8 pcb_ai commits (see
   `docs/ENGINE.md`). Four 0.7.0 patches were dropped because 0.8.0 fixes
   the same problems itself.
 - **Schematics are drawn from a hand template:** the schematic skill now
@@ -252,34 +273,34 @@ bridge up, doctor live checks passing):
   `app_menu` / `app_ui`). Every tool a skill names was checked to exist.
 - **Retired gotchas:** Altium DRC runs without a dialog; the silk-to-mask
   rule gap is written by script.
-- The engine's own updater is off in Boardwright (`EDA_AGENT_SELF_UPDATE=0`):
-  only a Boardwright release updates the engine.
-- Setup deploys the Altium scripts to the Boardwright folder and to every
+- The engine's own updater is off in pcb_ai (`EDA_AGENT_SELF_UPDATE=0`):
+  only a pcb_ai release updates the engine.
+- Setup deploys the Altium scripts to the pcb_ai folder and to every
   folder Altium already loads them from.
 
 ## 1.0.0 (2026-11-07)
 
-First Boardwright release. Rebuilt from the earlier altium-agent-plugin
+First pcb_ai release. Rebuilt from the earlier altium-agent-plugin
 (v2.0.0) as its own product.
 
-- **Name and identity:** the MCP server is `boardwright`; skills are
-  `/boardwright-schematic` and `/boardwright-layout`; the Altium status
-  window reads "Boardwright - Altium bridge".
-- **Boardwright layer** (`src/boardwright`): wraps the engine, adds the
-  `boardwright_info` tool, and the `boardwright` command with `setup`,
+- **Name and identity:** the MCP server is `pcb_ai`; skills are
+  `/pcb_ai-schematic` and `/pcb_ai-layout`; the Altium status
+  window reads "pcb_ai - Altium bridge".
+- **pcb_ai layer** (`src/pcb_ai`): wraps the engine, adds the
+  `pcb_ai_info` tool, and the `pcb_ai` command with `setup`,
   `doctor`, `relaunch`, `remove`, `info`.
-- **One data folder per user:** `%USERPROFILE%\Boardwright\` (workspace,
+- **One data folder per user:** `%USERPROFILE%\pcb_ai\` (workspace,
   altium-scripts, verified, fab_profiles, runs). Setup copies an existing
   verified store and fab profiles from `%USERPROFILE%\EDA Agent\` once.
 - **Installer:** `Install.cmd` installs per user without admin rights and
   registers the server in Claude Code (full toolset) and VS Code Copilot
   (minimal toolset). `Uninstall.cmd` undoes it and keeps your data.
 - **Engine as a patch series:** eda-agent 0.7.0 plus nine commits in
-  `boardwright-engine` (see `docs/ENGINE.md`), instead of files edited
+  `pcb_ai-engine` (see `docs/ENGINE.md`), instead of files edited
   inside the bundled runtime.
 - **Reproducible release:** `tools/build_runtime.ps1` downloads the
   official Python 3.12.10 embeddable zip, checks its SHA-256 and stamps
   `runtime\BUILD.json` with the commits; `tools/build_release.ps1` writes
   the zip and its SHA-256. The runtime is no longer stored in git.
-- Skills: preflight uses `boardwright_info` for the interpreter and folders
+- Skills: preflight uses `pcb_ai_info` for the interpreter and folders
   (the old "two folders above SKILL.md" rule broke through skill links).

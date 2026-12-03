@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "boardwright": {
+    "pcb_ai": {
       "command": "${CLAUDE_PLUGIN_ROOT}/runtime/python.exe",
-      "args": ["-I", "-m", "boardwright", "serve"]
+      "args": ["-I", "-m", "pcb_ai", "serve"]
     }
   }
 }
