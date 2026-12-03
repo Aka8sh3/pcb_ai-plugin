@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0rc11 (2026-12-03), code in one archive
+
+- **Fewer files in the plugin.** pcb_ai and its engine (about 700 files
+  under `runtime\Lib\site-packages`) now ship as one archive,
+  `runtime\pcb_ai-code.zip` (6 MB); the plugin repository drops from 746
+  files to about 75. On the first start after an install or update,
+  `pcb_ai_boot` (two small files left in `runtime\Lib\site-packages`)
+  unpacks it into `%LOCALAPPDATA%\pcb_ai\code\<id>` in a few seconds and
+  puts it on the path; later starts reuse that folder. It keeps the three
+  newest versions. `PCB_AI_CODE` moves the folder. The doctor and
+  `pcb_ai_info` show where the code runs from; `Install-pcb_ai.ps1
+  -Uninstall` removes the folder.
+- The archive is a plain `.zip` so the bundled Python unpacks it with no
+  extra tool (a `.7z` needs 7-Zip, or Windows 11's `tar`).
+- Vishal Vijayan Nair is named as the author (`LICENSE`, `NOTICE`, the
+  plugin manifests).
+
 ## 1.1.0rc10 (2026-12-03), renamed to pcb_ai
 
 Boardwright is now called pcb_ai: the Python package and command

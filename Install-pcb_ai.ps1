@@ -141,9 +141,12 @@ if ($Uninstall) {
     }
     $lnk = Join-Path $Desktop $ShortcutName
     if (Test-Path $lnk) { Remove-Item $lnk -Force; Ok 'desktop shortcut removed' }
-    # The installed libraries are a cache that the next install re-creates.
+    # The installed libraries and the unpacked code are caches that the next
+    # install re-creates.
     $libs = Join-Path $env:LOCALAPPDATA 'pcb_ai\packages'
     if (Test-Path $libs) { Remove-Item $libs -Recurse -Force; Ok "Python libraries removed ($libs)" }
+    $code = Join-Path $env:LOCALAPPDATA 'pcb_ai\code'
+    if (Test-Path $code) { Remove-Item $code -Recurse -Force -ErrorAction SilentlyContinue; Ok "unpacked code removed ($code)" }
     Write-Host ""
     Write-Host "Done. Your data stays in $DataHome (delete it by hand if you want)."
     Write-Host "Restart VS Code / Claude Code."

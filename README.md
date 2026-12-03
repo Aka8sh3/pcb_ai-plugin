@@ -121,6 +121,7 @@ and names each fix.
 | Doctor warns that `altium` is also registered, or about old skill links | An older eda-agent set-up is still configured (only one server may drive Altium): run the installer again, or `"<python>" -I -m pcb_ai setup --clean-old` |
 | Copilot does not show `/pcb_ai` | Check that **Chat › Plugins: Enabled** is on in VS Code settings and that **Chat: Plugin Locations** lists the pcb_ai folder; run the installer again |
 | The server fails to start, or the doctor says "Python libraries missing" | They are not installed yet (or the install failed). In PowerShell: `& "<python>" -I -m pcb_ai packages install` (`<python>` = `runtime\python.exe` in the plugin folder); the log of a background install is next to `%LOCALAPPDATA%\pcb_ai\packages\cp312-*` |
+| "pcb_ai: could not unpack ..." when the server starts | pcb_ai unpacks its code into `%LOCALAPPDATA%\pcb_ai\code` on the first start after an install or update. Check that the folder can be written (disk space, company folder rules), then reconnect the server (`/mcp`) |
 | Updating says a folder is in use | Run the installer again (it frees the folder); if it still fails, close VS Code and run it again |
 
 ## Before using it on company designs
