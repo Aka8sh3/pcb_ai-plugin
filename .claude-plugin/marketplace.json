@@ -1,6 +1,6 @@
 {
   "name": "pcb_ai",
-  "owner": { "name": "The pcb_ai authors" },
+  "owner": { "name": "Vishal Vijayan Nair" },
   "description": "pcb_ai, the AI design assistant for Altium Designer.",
   "plugins": [
     {

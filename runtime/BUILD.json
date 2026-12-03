@@ -1,10 +1,10 @@
 ﻿{
     "pcb_ai":  "1.1.0rc10",
-    "pcb_ai_commit":  "756d558",
+    "pcb_ai_commit":  "89a2c51",
     "engine":  "eda-agent 0.8.1 (pcb_ai patch series)",
     "engine_commit":  "f7bcacc",
     "python":  "3.12.10",
     "requirements_id":  "1ffd771f4923",
     "libraries":  46,
-    "built":  "2026-12-03 10:56"
+    "built":  "2026-12-03 14:39"
 }

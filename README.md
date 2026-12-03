@@ -133,7 +133,8 @@ Altium itself and your files stay on your PC.
 
 ## Credits and licence
 
-pcb_ai is licensed under Apache-2.0 (`LICENSE`, `NOTICE`). Its
+pcb_ai is written by Vishal Vijayan Nair and licensed under Apache-2.0
+(`LICENSE`, `NOTICE`). Its
 engine, which connects to Altium, is a modified version of
 [eda-agent](https://github.com/salitronic/eda-agent) by George Saliba
 (Apache-2.0, `LICENSES/eda-agent/`). The bundled Python keeps its licence
