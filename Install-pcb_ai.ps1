@@ -8,8 +8,9 @@
        Git and the Claude Code CLI when they are missing)
     2. installs the pcb_ai plugin into Claude Code (CLI and the VS Code
        extension share it), then its Python libraries with pip from the
-       plugin's pinned runtime\requirements.txt (into
-       %LOCALAPPDATA%\pcb_ai\packages; pip.ini / proxy settings apply)
+       wheels the plugin carries (runtime\libraries-<n>.zip, pinned and
+       hash-checked by runtime\requirements.txt; no PyPI access needed)
+       into %LOCALAPPDATA%\pcb_ai\packages
     3. registers the same plugin folder for GitHub Copilot Chat in VS Code
     4. removes an older eda-agent / Altium skill set-up that would fight
        pcb_ai for Altium (everything removed is listed in
@@ -33,7 +34,7 @@ param(
     [switch]$NoShortcut,  # no desktop shortcut
     [switch]$Yes,         # answer yes to every question
     [switch]$Uninstall,   # remove pcb_ai (your data folder stays)
-    [string]$Wheelhouse,  # install the libraries from this folder of wheels (no PyPI)
+    [string]$Wheelhouse,  # install the libraries from this folder of wheels instead
     [string]$Source = 'https://github.com/Aka8sh3/pcb_ai-plugin.git'  # marketplace to install from
 )
 
@@ -320,14 +321,14 @@ $Python = Find-Runtime
 if (-not $Python) { Stop-Install "the installed plugin has no runtime (looked in $PluginDir and the plugin cache)" }
 
 Step "Installing pcb_ai's Python libraries"
-Write-Host '  (pip, from the plugin''s pinned requirements.txt; the first time downloads about 100 MB)'
+Write-Host '  (pip, from the libraries that come with the plugin; no download, about a minute)'
 $pkgArgs = @('-I', '-m', 'pcb_ai', 'packages', 'install')
 if ($Wheelhouse) { $pkgArgs += @('--find-links', (Resolve-Path $Wheelhouse).Path) }
 & $Python @pkgArgs
 if ($LASTEXITCODE -ne 0) {
-    Stop-Install ("pip could not install the libraries (see above). If this network needs a " +
-                  "proxy or a company package mirror, set it in %APPDATA%\pip\pip.ini and run " +
-                  "this again, or pass -Wheelhouse <folder of wheels>.")
+    Stop-Install ("pip could not install the libraries (see above). Check that " +
+                  "$env:LOCALAPPDATA\pcb_ai can be written (disk space, company folder rules) " +
+                  "and run this again.")
 }
 Ok 'Python libraries installed'
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0rc12 (2026-12-04), libraries in the plugin
+
+- **No PyPI access needed.** The 46 libraries' wheel files (83 MB, the
+  same pinned, hash-checked set as `runtime\requirements.txt`) ship in the
+  plugin as `runtime\libraries-1.zip` and `libraries-2.zip` (stored, each
+  under GitHub's 50 MB warning size). `pcb_ai packages install` unpacks
+  them next to the target and runs pip with `--no-index --find-links`, so
+  a PC needs only GitHub. `--find-links` / `-Wheelhouse` still override;
+  without the archives (a development set-up) pip uses PyPI as before.
+- The build installs the libraries from the plugin's own archives into a
+  fresh folder with every index switched off (`PIP_NO_INDEX`) and imports
+  them, so a release cannot need PyPI.
+- The plugin grows from 30 MB to about 115 MB and from 77 to 79 files.
+
 ## 1.1.0rc11 (2026-12-03), code in one archive
 
 - **Fewer files in the plugin.** pcb_ai and its engine (about 700 files

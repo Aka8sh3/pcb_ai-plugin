@@ -8,10 +8,11 @@ for your approval at each important step.
 
 It is a **Claude Code plugin** (CLI or the VS Code extension), and GitHub
 Copilot Chat in VS Code can use the same plugin. It brings its own Python
-and engine; its Python libraries (numpy, scipy, matplotlib, ...) are
-installed once by pip from the pinned `runtime\requirements.txt`, so the
-PC needs only Altium Designer and access to PyPI (or your company's pip
-mirror). Nothing has to be registered inside Altium.
+and engine, and its Python libraries (numpy, scipy, matplotlib, ...) as
+the pinned, hash-checked wheel files in `runtime\libraries-*.zip`, which
+pip installs once per PC with no download. The PC needs only Altium
+Designer and access to this GitHub repository: no PyPI, no proxy or pip
+settings. Nothing has to be registered inside Altium.
 
 ## Install (once per PC)
 
@@ -25,15 +26,14 @@ this repository, then in PowerShell:
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\Install-pcb_ai.ps1"
 ```
 It checks Altium, Git and Claude Code, installs the plugin and its Python
-libraries (about 100 MB download, 1-3 minutes; pip uses your `pip.ini`,
-proxy and mirror settings), makes GitHub
+libraries from the plugin itself (about a minute, no PyPI), makes GitHub
 Copilot Chat in VS Code load it too, removes an older eda-agent set-up
 (listed in `%USERPROFILE%\pcb_ai\old-setup-removed.json`), prepares
 the Altium scripts and puts a **Start pcb_ai in Altium** shortcut on
 the desktop. Git may open a browser once to sign you in to GitHub.
 Options: `-NoCopilot`, `-KeepOld`, `-NoShortcut`, `-Yes`, `-Uninstall`,
-`-Wheelhouse <folder>` (install the libraries from a folder of wheels, no
-internet).
+`-Wheelhouse <folder>` (install the libraries from another folder of
+wheels).
 Restart VS Code afterwards.
 
 **By hand, in Claude Code:**
@@ -43,7 +43,7 @@ Restart VS Code afterwards.
 ```
 Use the full https address: the short `Aka8sh3/pcb_ai-plugin` form
 clones over SSH, which needs a GitHub SSH key. Restart Claude Code. The
-first start installs the Python libraries in the background (1-3 minutes)
+first start installs the Python libraries in the background (about a minute)
 and reports that the server is not ready yet; when it has finished, run
 `/mcp` and reconnect *pcb_ai* (or restart Claude Code). It then
 prepares `%USERPROFILE%\pcb_ai\` and the Altium scripts.
