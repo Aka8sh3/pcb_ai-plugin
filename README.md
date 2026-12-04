@@ -31,7 +31,9 @@ Copilot Chat in VS Code load it too, removes an older eda-agent set-up
 (listed in `%USERPROFILE%\pcb_ai\old-setup-removed.json`), prepares
 the Altium scripts and puts a **Start pcb_ai in Altium** shortcut on
 the desktop. Git may open a browser once to sign you in to GitHub.
+At the end the window waits for **Enter**, so you can read the result.
 Options: `-NoCopilot`, `-KeepOld`, `-NoShortcut`, `-Yes`, `-Uninstall`,
+`-NoPause` (close without waiting),
 `-Wheelhouse <folder>` (install the libraries from another folder of
 wheels).
 Restart VS Code afterwards.

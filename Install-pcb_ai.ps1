@@ -35,6 +35,7 @@ param(
     [switch]$Yes,         # answer yes to every question
     [switch]$Uninstall,   # remove pcb_ai (your data folder stays)
     [string]$Wheelhouse,  # install the libraries from this folder of wheels instead
+    [switch]$NoPause,     # close at the end without waiting for Enter
     [string]$Source = 'https://github.com/Aka8sh3/pcb_ai-plugin.git'  # marketplace to install from
 )
 
@@ -46,9 +47,23 @@ $ShortcutName = 'Start pcb_ai in Altium.lnk'
 function Step($m) { Write-Host ""; Write-Host "== $m" -ForegroundColor Cyan }
 function Ok($m)   { Write-Host "  [ok]   $m" -ForegroundColor Green }
 function Warn($m) { Write-Host "  [!]    $m" -ForegroundColor Yellow }
+function Wait-Close {
+    # Keep the window open so the result can be read. Not with -NoPause, and
+    # not when nobody can press a key (input redirected: run by a script).
+    if ($NoPause) { return }
+    try { if ([Console]::IsInputRedirected) { return } } catch { return }
+    Write-Host ""
+    try { [void](Read-Host "Press Enter to close") } catch { }
+}
 function Stop-Install($m) {
     Write-Host "  [FAIL] $m" -ForegroundColor Red
-    Write-Host ""
+    Wait-Close
+    exit 1
+}
+# Any error nobody handled: say it and keep the window open too.
+trap {
+    Write-Host "  [FAIL] $($_.Exception.Message)" -ForegroundColor Red
+    Wait-Close
     exit 1
 }
 function Ask($question) {
@@ -151,6 +166,7 @@ if ($Uninstall) {
     Write-Host ""
     Write-Host "Done. Your data stays in $DataHome (delete it by hand if you want)."
     Write-Host "Restart VS Code / Claude Code."
+    Wait-Close
     exit 0
 }
 
@@ -381,3 +397,4 @@ if ($Copilot) {
     Write-Host "     In GitHub Copilot Chat (Agent mode) the same skill is available as /pcb_ai."
 }
 Write-Host "  Uninstall: run this script with -Uninstall (your data folder stays)."
+Wait-Close
