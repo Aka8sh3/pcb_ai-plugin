@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0rc13 (2026-12-07), optional compiled (.pyd) build
+
+- **Source protection.** `tools\build_plugin.ps1 -Pyd` compiles pcb_ai and
+  the engine to native `.pyd` (Nuitka) before packing, so the shipped code
+  archive holds binaries, not readable `.py`. Engineers run the plugin
+  exactly as before but cannot read the source. `__init__.py` /
+  `__main__.py` stay as source (each package must remain importable and
+  `python -m pcb_ai` must still run), and all data files (the Altium
+  scripts, JSON) are left in place.
+- New `tools\compile_to_pyd.py` does the per-module compilation (it keeps
+  each package a directory so imports and the Altium script path still
+  resolve). A plain build still ships `.pyc` and stays byte-reproducible;
+  `-Pyd` is opt-in for protected releases and is not reproducible.
+- Verified: pcb_ai + engine compile with no failures, the test suite passes
+  against the fully compiled stack, and the compiled server answers a real
+  MCP handshake with its full tool set. The compiled code archive is larger
+  (about 64 MB), so a `.pyd` plugin is about 171 MB.
+
 ## 1.1.0rc12 (2026-12-04), libraries in the plugin
 
 - **No PyPI access needed.** The 46 libraries' wheel files (83 MB, the
