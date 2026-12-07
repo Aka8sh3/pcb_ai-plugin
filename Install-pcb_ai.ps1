@@ -136,16 +136,11 @@ function Find-Runtime {
         Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
-# Banner: pcb_ai big, author credited small underneath.
+# Banner: small and simple, with author credit.
 Write-Host ""
-Write-Host "  ######  ######  #####        #####  ######" -ForegroundColor Cyan
-Write-Host "  ##  ##  ##      ##  ##       ##  ##   ##  " -ForegroundColor Cyan
-Write-Host "  ######  ##      #####        ######   ##  " -ForegroundColor Cyan
-Write-Host "  ##      ##      ##  ##  ##   ##  ##   ##  " -ForegroundColor Cyan
-Write-Host "  ##      ######  ######       ##  ##  ######" -ForegroundColor Cyan
-Write-Host ""
-Write-Host "  AI design assistant for Altium Designer" -ForegroundColor Gray
-Write-Host "  author: Vishal Vijayan Nair  (EME-PE / EMT2)" -ForegroundColor DarkGray
+Write-Host "pcb_ai" -ForegroundColor Cyan -NoNewline
+Write-Host "  -  AI design assistant for Altium Designer" -ForegroundColor Gray
+Write-Host "author: Vishal Vijayan Nair  (EME-PE / EMT2)" -ForegroundColor DarkGray
 Write-Host ""
 Write-Host "pcb_ai installer" -ForegroundColor White
 
