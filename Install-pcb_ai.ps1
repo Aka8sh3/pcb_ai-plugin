@@ -136,6 +136,23 @@ function Find-Runtime {
         Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
+# Author banner, shown prominently when the installer opens.
+$bw = 62
+function Center($s) {
+    $pad = [math]::Max(0, $bw - $s.Length)
+    $l = [int]($pad / 2)
+    (' ' * $l) + $s + (' ' * ($pad - $l))
+}
+Write-Host ""
+Write-Host ("  +" + ("-" * $bw) + "+") -ForegroundColor DarkCyan
+Write-Host ("  |" + (Center "") + "|") -ForegroundColor DarkCyan
+Write-Host ("  |" + (Center "V I S H A L   V I J A Y A N   N A I R") + "|") -ForegroundColor Cyan
+Write-Host ("  |" + (Center "EME-PE / EMT2") + "|") -ForegroundColor Yellow
+Write-Host ("  |" + (Center "") + "|") -ForegroundColor DarkCyan
+Write-Host ("  |" + (Center "pcb_ai  -  AI design assistant for Altium Designer") + "|") -ForegroundColor Gray
+Write-Host ("  |" + (Center "") + "|") -ForegroundColor DarkCyan
+Write-Host ("  +" + ("-" * $bw) + "+") -ForegroundColor DarkCyan
+Write-Host ""
 Write-Host "pcb_ai installer" -ForegroundColor White
 
 # ---------------------------------------------------------------- uninstall
