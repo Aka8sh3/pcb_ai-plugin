@@ -20,11 +20,24 @@ You need: Windows 10/11, **Altium Designer** (licensed), **Claude Code**
 (the VS Code extension or the CLI), and read access to this repository
 (ask for it).
 
-**With the installer (recommended).** Save `Install-pcb_ai.ps1` from
+**One line, no download (recommended).** Open **Windows PowerShell** and
+run:
+```powershell
+irm https://raw.githubusercontent.com/Aka8sh3/pcb_ai-plugin/main/Install-pcb_ai.ps1 | iex
+```
+This fetches the installer from this repository and runs it straight away.
+Nothing is saved to disk, so Windows shows no "Unknown Publisher" security
+warning. No admin rights needed.
+
+**Or save the installer and run it.** Save `Install-pcb_ai.ps1` from
 this repository, then in PowerShell:
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\Install-pcb_ai.ps1"
 ```
+If Windows shows an "Open File - Security Warning" (because the file was
+downloaded), right-click it → **Properties** → tick **Unblock** → OK, or
+run `Unblock-File "$env:USERPROFILE\Downloads\Install-pcb_ai.ps1"` first.
+
 It checks Altium, Git and Claude Code, installs the plugin and its Python
 libraries from the plugin itself (about a minute, no PyPI), makes GitHub
 Copilot Chat in VS Code load it too, removes an older eda-agent set-up
